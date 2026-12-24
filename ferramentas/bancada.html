@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>Bancada de maquetes</title>
+<style>html,body{margin:0;height:100%;background:#d8d2c4}#v{width:100vw;height:100vh}canvas{display:block}</style>
+<div id="v"></div>
+<script type="module">
+// Página de trabalho: ?m=arquivo.nome&modo=volume|corte|planta&fundo=%23...&n=amostras
+import { Visor } from '../js/maquetes/visor.js';
+const q = new URLSearchParams(location.search), [arq, nome] = q.get('m').split('.');
+const def = (await import(`../js/maquetes/modelos/${arq}.js`))[nome];
+const v = new Visor(document.getElementById('v'), { fundo: q.get('fundo') || '#d8d2c4', amostras: +(q.get('n') || 24), dpr: +(q.get('dpr') || 1) });
+def.partes ||= [];
+const t = performance.now(); v.carrega(def); v.modo(q.get('modo') || 'volume', true);
+const vista = { volume: def.vista || {}, corte: def.vistaCorte || { az: def.corte?.eixo === 'z' ? 12 : 78, el: 10, zoom: 1.12 }, planta: { az: def.plantaAz ?? 0, el: 89.9, zoom: def.plantaZoom || 1.05 } }[q.get('modo') || 'volume'];
+v.vai({ ...vista, ...(q.get('az') ? { az: +q.get('az') } : {}), ...(q.get('el') ? { el: +q.get('el') } : {}), ...(q.get('zoom') ? { zoom: +q.get('zoom') } : {}) }, 0);
+if (q.get('sel')) v.destaca(q.get('sel'));
+window.info = { ms: Math.round(performance.now() - t), tri: v.malhas.reduce((s, m) => s + m.geometry.attributes.position.count / 3, 0) };
+v.aoTerminar = () => { window.pronto = true; };
+</script>

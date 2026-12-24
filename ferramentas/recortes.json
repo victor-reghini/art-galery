@@ -1,0 +1,18 @@
+{
+  "obras/ronda": [2, 2, 2, 2],
+  "obras/pantocrator": [3, 2, 4, 2.5],
+  "obras/unicornio": [2, 2, 4.4, 2],
+  "obras/tres-riches": [2, 1, 2, 1],
+  "obras/alexandre": [1.5, 2, 1.5, 2.5],
+  "obras/misterios": [0, 2, 0, 7],
+  "obras/deesis": [0.5, 1, 1, 4],
+  "obras/homem-universal": [4.4, 6, 2.4, 2.4],
+  "obras/trindade-rublev": [1, 1, 1, 1],
+  "salas/antiguidade": [0.6, 0.6, 0.6, 1.2],
+  "salas/gotico": [0.8, 0.8, 0.8, 1],
+  "salas/bizantino": [1.5, 0.6, 1.5, 0.8],
+  "salas/barroco": [0.5, 0.5, 0.5, 0.5],
+  "obras/vladimir": [16, 15, 15, 16],
+  "obras/autun": [0.8, 0.6, 1, 1.4],
+  "obras/durer": [0.6, 0.6, 0.6, 0.6]
+}

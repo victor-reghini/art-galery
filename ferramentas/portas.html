@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>Portas</title><style>
+.l{--parede:#8e2a1d;--l0:color-mix(in oklab,var(--parede),#fff 7%);--l1:color-mix(in oklab,var(--parede),#fff 16%);--l2:color-mix(in oklab,var(--parede),#fff 27%);--l3:color-mix(in oklab,var(--parede),#fff 42%);--s1:color-mix(in oklab,var(--parede),#000 16%);--s2:color-mix(in oklab,var(--parede),#000 34%);--s3:color-mix(in oklab,var(--parede),#000 58%);--o1:#e3ab3f;--o2:#f3cf78;
+background:var(--parede);display:grid;grid-template-columns:repeat(9,1fr);gap:14px;padding:30px 30px 0}body{margin:0}svg{width:100%;display:block}</style>
+<div id=a></div><script type=module>import {porta,ordemPortas} from '../js/arcos.js';
+document.getElementById('a').innerHTML=['#8e2a1d','#a9c9b2','#17277a'].map(c=>`<div class=l style="--parede:${c}">${ordemPortas.map(i=>porta(i)).join('')}</div>`).join('')</script>
