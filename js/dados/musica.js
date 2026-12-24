@@ -1,7 +1,6 @@
 // Playlists. As faixas com gravação livre tocam no site: ver js/dados/sons.js, gerado por ferramentas/sons.cjs.
 // `externas`: playlists mais completas em outros serviços.
 const sp = (nome, por, id) => ({ servico: 'Spotify', nome, por, url: `https://open.spotify.com/playlist/${id}` });
-const yt = (nome, por, id) => ({ servico: 'YouTube', nome, por, url: `https://www.youtube.com/playlist?list=${id}` });
 export const musica = {
   antiguidade: {
     titulo: 'Fragmentos', texto: 'Dos gregos sobraram cerca de sessenta trechos com notação, em pedra e papiro. Tudo o que ouvimos é reconstrução: sabemos as alturas e o ritmo, não o timbre exato.',
@@ -55,7 +54,7 @@ export const musica = {
       { id: 'chominciamento', titulo: 'Chominciamento di gioia', autor: 'Anônimo italiano', data: 'século XIV', nota: 'Uma istampitta: dança instrumental longa, cheia de voltas e refrões.' },
       { id: 'landini', titulo: 'Ecco la primavera', autor: 'Francesco Landini', data: 'século XIV', nota: 'O organista cego de Florença, estrela da Ars Nova italiana.' },
     ],
-    externas: [yt('Music of the Ars Nova and Ars Subtilior', 'YouTube', 'PLn4Qg2sVKTZlSLBIePJRzR4sx-tXNw4hn'), sp('Medieval', 'London Symphony Orchestra', '2NYGZemTDvvfUpdYEnub45'), sp('Medieval Music: Plainsong to Polyphony', 'Kaptin Barrett', '5FpQC294BD8avyqgAh2Z0J')],
+    externas: [{ servico: 'Spotify', nome: 'Music of the Gothic Era', por: 'álbum de David Munrow, 1976', url: 'https://open.spotify.com/album/4R6ivGciSWEBRt7xZZwW1E' }, sp('Medieval', 'London Symphony Orchestra', '2NYGZemTDvvfUpdYEnub45'), sp('Medieval Music: Plainsong to Polyphony', 'Kaptin Barrett', '5FpQC294BD8avyqgAh2Z0J')],
   },
   renascimento: {
     titulo: 'O acorde perfeito', texto: 'Todas as vozes passam a ter a mesma importância e se imitam, como arcos em sequência. A harmonia fica doce, e a palavra, compreensível.',
